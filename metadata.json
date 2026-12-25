@@ -1,0 +1,6 @@
+{
+  "name": "The Weight of Silence - Cinematic Short Film",
+  "description": "CampusBrew AI — The AI Best Friend For Students. A personal student operating system featuring deep reasoning, multi-agent collaboration, Egyptian companion mode, GPA tracking, Smart Learning Engine, Second Brain, and Bioscience Research Workbench.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  campusbrew-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: campusbrew_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_URL=${APP_URL:-http://localhost:3000}
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - campusbrew-net
+
+networks:
+  campusbrew-net:
+    driver: bridge
